@@ -2,7 +2,7 @@
 
 **Automated economic monitoring, regime classification and recession risk analysis.**
 
-Developed by [Leke Mogaji](https://github.com/lekemog) and [Alpha Matuluko](https://github.com/matulukoalpha).
+Developed collaboratively by [Leke Mogaji](https://github.com/lekemog), [Alpha Matuluko](https://github.com/matulukoalpha) and Ambrose.
 
 We wanted to make it easier to follow the macroeconomic environment without having to check dozens of releases and charts individually. The aim is to bring economic data together, understand how conditions are changing and identify indicators that may be worth investigating further.
 
