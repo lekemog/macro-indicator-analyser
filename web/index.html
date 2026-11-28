@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Indicator Analyser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%236F9CEB%22/%3E%3Crect x=%228%22 width=%228%22 height=%228%22 fill=%22%23F2B84B%22/%3E%3Crect y=%228%22 width=%228%22 height=%228%22 fill=%22%235BC0A4%22/%3E%3Crect x=%228%22 y=%228%22 width=%228%22 height=%228%22 fill=%22%23E5675A%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand">Macro Indicator Analyser</p>
+  <p class="asof" id="asof">Loading FRED data…</p>
+  <a class="report-link" id="report-link" href="/api/report.md" download="macro-report.md">Download report</a>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="map-wrap">
+      <svg id="quadrant" viewBox="0 0 520 520" role="img" aria-labelledby="quad-title quad-desc">
+        <title id="quad-title">Growth and inflation regime map</title>
+        <desc id="quad-desc">Each dot is a month. Horizontal position is the change in growth momentum, vertical is the change in core inflation.</desc>
+      </svg>
+    </div>
+    <div class="verdict">
+      <p class="regime-kicker">The US economy is in</p>
+      <h1 id="regime-name" class="regime-name">&nbsp;</h1>
+      <p id="regime-desc" class="regime-desc">&nbsp;</p>
+      <p id="regime-meta" class="regime-meta"></p>
+
+      <div class="risk">
+        <h2>Recession risk: <span id="risk-level">–</span></h2>
+        <ul id="risk-pills" class="pills"></ul>
+        <p class="note">Five independent warning signals, explained below.</p>
+      </div>
+      <details class="method"><summary>How the regime is measured</summary><p id="regime-method"></p></details>
+    </div>
+  </section>
+
+  <section class="signals">
+    <h2 class="section-title">Warning signals</h2>
+    <div id="signals" class="signal-grid"></div>
+  </section>
+
+  <section class="indicators">
+    <div class="ind-head">
+      <h2 class="section-title">Indicators</h2>
+      <p class="note">The marker shows where each reading sits against its last 10 years: centre is average, edges are two standard deviations away. Select a row for its history.</p>
+    </div>
+    <div id="groups"></div>
+  </section>
+</main>
+
+<dialog id="detail" class="detail" aria-labelledby="detail-title">
+  <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+  <h2 id="detail-title"></h2>
+  <p id="detail-about" class="note"></p>
+  <div class="detail-chart"><canvas id="detail-canvas"></canvas></div>
+  <p class="note"><a id="detail-src" target="_blank" rel="noopener">View on FRED</a></p>
+</dialog>
+
+<footer class="foot">Data: FRED, Federal Reserve Bank of St. Louis. Updated automatically. Not investment advice.</footer>
+<script src="app.js"></script>
+</body>
+</html>
