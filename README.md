@@ -1,70 +1,109 @@
-# macro-indicator-analyser
+# Macroeconomic Indicator Analyser
 
-Automated macroeconomic and financial market analysis.
+**Automated economic monitoring, regime classification and recession risk analysis.**
 
-Pulls 21 US indicators from FRED (no API key needed), classifies the growth/inflation regime, runs five recession warning signals, and writes a plain-language report. A scheduled GitHub Action refreshes everything every Monday, commits the report, and publishes the dashboard to GitHub Pages.
+Developed by [Leke Mogaji](https://github.com/lekemog) and [Alpha Matuluko](https://github.com/matulukoalpha).
 
-![Macro Indicator Analyser screenshot](docs/screenshot.png)
+We wanted to make it easier to follow the macroeconomic environment without having to check dozens of releases and charts individually. The aim is to bring economic data together, understand how conditions are changing and identify indicators that may be worth investigating further.
 
-**Latest report:** [`reports/latest.md`](reports/latest.md)
+The platform collects 21 US economic and financial indicators from FRED, classifies the growth and inflation regime, monitors recession warning signals and generates a weekly report.
 
-## Project authors
+![Macroeconomic dashboard](docs/screenshot.png)
 
-This project is a joint collaboration by:
+**Latest generated report:** [Weekly macroeconomic report](reports/latest.md)
 
-- **Leke Mogaji** ([@lekemog](https://github.com/lekemog))
-- **Alpha Matuluko** ([@matulukoalpha](https://github.com/matulukoalpha))
+## Indicator coverage
 
-Both are credited as co-developers of the project.
+| Category | Indicators |
+| --- | --- |
+| Growth | GDP, industrial production, retail sales, housing starts, consumer sentiment |
+| Labour | Payrolls, unemployment, initial jobless claims |
+| Inflation | CPI, core CPI, core PCE, five-year breakeven inflation |
+| Rates | Fed funds rate, two-year and ten-year yields, 10y–2y and 10y–3m spreads |
+| Credit and markets | High-yield credit spread, VIX, S&P 500, US dollar |
 
-## What it does
+For each indicator, we calculate its latest reading, three- and twelve-month changes, ten-year z-score and percentile, and a direction-aware improving/deteriorating flag.
 
-- **Indicators**: growth (GDP, industrial production, retail sales, housing starts, consumer sentiment), labour (payrolls, unemployment, jobless claims), inflation (CPI, core CPI, core PCE, 5y breakevens), rates and curve (fed funds, 2y, 10y, 10y–2y, 10y–3m) and credit/risk (high-yield spread, VIX, S&P 500, dollar). Each one gets its latest reading, 3- and 12-month change, a 10-year z-score and percentile, and an improving/deteriorating flag that knows which direction is good.
-- **Regime map**: a growth composite (average rolling z-score of industrial production, payrolls and real retail sales, all y/y) against core CPI. The regime comes from the *direction* of each over six months, giving four quadrants: Goldilocks, Reflation, Stagflation risk, Disinflationary slowdown. The last 24 months are drawn as a trail.
-- **Recession signals**
-  - **Sahm rule**: 3-month average unemployment ≥ 0.5pp above its 12-month low.
-  - **Yield curve**: 10y–3m inversion, plus a watch flag when the curve re-steepens after a sustained inversion.
-  - **Probit recession probability**: P = Φ(−0.5333 − 0.6330 × spread), the Estrella–Mishkin form with NY Fed coefficients (an approximation, since the NY Fed uses bond-equivalent bill yields).
-  - **Credit stress**: high-yield spread above 6pp, or widening 1.5pp in six months.
-  - **Jobless claims**: 4-week average ≥ 20% above its 52-week low.
-- **Automation**: `.github/workflows/weekly-report.yml` regenerates `reports/latest.md`, archives a dated copy, refreshes `web/data/dashboard.json` and deploys the static dashboard.
+## Economic regime model
 
-## Run it
+We combine year-on-year industrial production, payrolls and real retail sales using their rolling z-scores to construct a growth composite. We then compare its direction over six months with the direction of core CPI.
+
+| Growth | Inflation | Regime |
+| --- | --- | --- |
+| Rising | Falling | Goldilocks |
+| Rising | Rising | Reflation |
+| Falling | Rising | Stagflation risk |
+| Falling | Falling | Disinflationary slowdown |
+
+The dashboard plots the last 24 months of regime history. This helps us see how the economy has moved between different environments rather than relying solely on the latest data release.
+
+## Recession risk indicators
+
+We track five signals rather than relying on any one measure.
+
+| Signal | Current methodology |
+| --- | --- |
+| Sahm rule | Three-month average unemployment rises at least 0.5 percentage points above its prior 12-month low. |
+| Yield curve | 10y–3m inversion and re-steepening following a sustained inversion. |
+| Probit model | Approximate Estrella–Mishkin specification: Φ(−0.5333 − 0.6330 × spread). |
+| Credit stress | High-yield spread exceeds 6 percentage points or widens by 1.5 points in six months. |
+| Jobless claims | Four-week average is at least 20% above its 52-week low. |
+
+The probit calculation uses an approximation to the New York Fed methodology; it is not an official New York Fed probability forecast.
+
+## Getting started
 
 ```bash
+git clone https://github.com/lekemog/macro-indicator-analyser.git
+cd macro-indicator-analyser
 pip install -r requirements.txt
-uvicorn macro.api:app --reload        # live dashboard at http://localhost:8000
-python -m macro summary               # one-screen summary in the terminal
-python -m macro report                # writes reports/latest.md
-python -m macro snapshot              # writes web/data/dashboard.json for the static site
+uvicorn macro.api:app --reload
 ```
 
-FRED downloads are cached for 6 hours in `~/.cache/macro-indicator-analyser` (`MACRO_CACHE`, `MACRO_CACHE_TTL` to change), and a stale cache is used if FRED is unreachable.
+Open [localhost:8000](http://localhost:8000). FRED data can be downloaded without an API key.
 
-### Hosting on GitHub Pages
+### Command line
 
-In the repo settings, under **Pages → Build and deployment**, set the source to **GitHub Actions**, then run the *Weekly macro report* workflow once from the Actions tab. The frontend detects that there's no API and reads the snapshot instead.
+```bash
+python -m macro summary
+python -m macro report
+python -m macro snapshot
+```
+
+Downloads are cached for six hours in `~/.cache/macro-indicator-analyser`. Set `MACRO_CACHE` or `MACRO_CACHE_TTL` to change this behaviour. A stale cache can be used if FRED is temporarily unavailable.
+
+## Weekly automation
+
+The workflow at `.github/workflows/weekly-report.yml` is configured to run on Mondays, regenerate the latest report, archive a dated copy, refresh the dashboard snapshot and deploy the static site.
+
+To enable hosting, set **Settings → Pages → Build and deployment → GitHub Actions** and run the *Weekly macro report* workflow. The frontend uses the snapshot when an API is unavailable.
 
 ## API
 
-| Method | Path | Description |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/dashboard` | Indicators, signals, regime, overall risk |
-| `GET` | `/api/series/{FRED_ID}?years=15` | Transformed history for one indicator |
-| `GET` | `/api/report.md` | The markdown report |
+| GET | `/api/dashboard` | Indicators, recession signals and regime classification. |
+| GET | `/api/series/{FRED_ID}?years=15` | Transformed historical series. |
+| GET | `/api/report.md` | Generated markdown report. |
 
-## Project layout
+## Repository structure
 
-```
+```text
 macro/
-  catalogue.py   indicator definitions (FRED id, transform, units, which direction is good)
-  fred.py        downloader with on-disk cache
-  analytics.py   transforms, z-scores, signals, regime classification
-  report.py      markdown report
-  api.py         FastAPI app, serves the frontend
-web/             frontend (vanilla JS + Chart.js + hand-drawn SVG regime map)
-reports/         generated reports
-tests/           pytest suite on synthetic data, no network needed
+  catalogue.py   Indicator definitions and transformations
+  fred.py        FRED downloader and cache
+  analytics.py   Statistical analysis and regime model
+  report.py      Report generation
+  api.py         FastAPI backend
+web/             Dashboard (JavaScript, Chart.js and SVG)
+reports/         Generated reports
+tests/           Offline tests using synthetic data
 ```
 
-Data: FRED, Federal Reserve Bank of St. Louis. Not investment advice.
+## Limitations and next steps
+
+The current model focuses on the United States. The thresholds are heuristics, and economic series can be revised after publication. A historical regime chart based on revised data should not be treated as a real-time backtest.
+
+We would like to extend coverage to the UK and euro area, incorporate economic release surprises and investigate how rates, FX and equity markets behave across regimes using point-in-time data.
+
+Data source: [FRED — Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/). This project is for research and education, not investment advice.
