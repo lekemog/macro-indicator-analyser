@@ -8,6 +8,15 @@ Pulls 21 US indicators from FRED (no API key needed), classifies the growth/infl
 
 **Latest report:** [`reports/latest.md`](reports/latest.md)
 
+## Project authors
+
+This project is a joint collaboration by:
+
+- **Leke Mogaji** ([@lekemog](https://github.com/lekemog))
+- **Alpha Matuluko** ([@matulukoalpha](https://github.com/matulukoalpha))
+
+Both are credited as co-developers of the project.
+
 ## What it does
 
 - **Indicators**: growth (GDP, industrial production, retail sales, housing starts, consumer sentiment), labour (payrolls, unemployment, jobless claims), inflation (CPI, core CPI, core PCE, 5y breakevens), rates and curve (fed funds, 2y, 10y, 10y–2y, 10y–3m) and credit/risk (high-yield spread, VIX, S&P 500, dollar). Each one gets its latest reading, 3- and 12-month change, a 10-year z-score and percentile, and an improving/deteriorating flag that knows which direction is good.
