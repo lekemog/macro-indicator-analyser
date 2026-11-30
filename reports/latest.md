@@ -1,4 +1,4 @@
-# US macro report, 28 November 2026
+# US macro report, 30 November 2026
 
 Latest data point: 2026-11-27. Source: FRED, Federal Reserve Bank of St. Louis.
 
@@ -7,7 +7,7 @@ Latest data point: 2026-11-27. Source: FRED, Federal Reserve Bank of St. Louis.
 - **Regime: Goldilocks.** Growth picking up while inflation cools. (1 month(s) in this quadrant as of 2026-10.)
 - **Recession risk: elevated.** 0 of 5 warning signals triggered, 2 on watch.
 - **Policy:** fed funds 3.88% against core CPI of 2.9% gives a real policy rate of +1.01pp, which reads as restrictive.
-- **Notable:** High-yield credit spread deteriorating (3.77pp, +1.10pp over 3 months); Consumer sentiment deteriorating (48.0, -7.2 over 3 months); VIX deteriorating (26.8, +11.6 over 3 months).
+- **Notable:** High-yield credit spread deteriorating (3.68pp, +1.05pp over 3 months); Consumer sentiment deteriorating (48.0, -7.2 over 3 months); VIX deteriorating (23.8, +9.3 over 3 months).
 
 ## Recession signals
 
@@ -16,13 +16,13 @@ Latest data point: 2026-11-27. Source: FRED, Federal Reserve Bank of St. Louis.
 | Sahm rule | 0.0 pp | Clear |
 | Yield curve (10y − 3m) | 0.59 pp | Watch |
 | Recession probability, 12 months ahead | 16.8% | Clear |
-| Credit stress | 3.77 pp | Watch |
+| Credit stress | 3.68 pp | Watch |
 | Jobless claims trend | 0.4% | Clear |
 
 - *Sahm rule*: 3-month average unemployment is 0.00pp above its 12-month low. The rule triggers at 0.50pp.
 - *Yield curve (10y − 3m)*: Positive again after 5 inverted months in the last two years. Historically the curve has often re-steepened shortly before recessions began.
 - *Recession probability, 12 months ahead*: Yield-curve probit model (Estrella–Mishkin form, NY Fed coefficients). Above 30% has historically been a reliable warning.
-- *Credit stress*: High-yield spread 3.77pp, +1.00pp over six months. Stress flag: above 6pp or widening 1.5pp in six months.
+- *Credit stress*: High-yield spread 3.68pp, +0.91pp over six months. Stress flag: above 6pp or widening 1.5pp in six months.
 - *Jobless claims trend*: 4-week average claims are 0% above their 52-week low. A rise of 20% or more has tended to accompany recessions.
 
 ## Indicators
@@ -68,9 +68,9 @@ Latest data point: 2026-11-27. Source: FRED, Federal Reserve Bank of St. Louis.
 
 | Indicator | Latest | Period | 3m change | 12m change | 10y z-score |
 | --- | --- | --- | --- | --- | --- |
-| [High-yield credit spread](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) | 3.77pp | 26 Nov 2026 | +1.10pp | +0.77pp | +2.01 |
-| [VIX](https://fred.stlouisfed.org/series/VIXCLS) | 26.8 | 26 Nov 2026 | +11.6 | +9.6 | +1.16 |
-| [S&P 500](https://fred.stlouisfed.org/series/SP500) | 9.8% | Nov 2026 | -10.57pp | -3.93pp | -0.31 |
+| [High-yield credit spread](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) | 3.68pp | 27 Nov 2026 | +1.05pp | +0.68pp | +1.95 |
+| [VIX](https://fred.stlouisfed.org/series/VIXCLS) | 23.8 | 27 Nov 2026 | +9.3 | +6.6 | +0.74 |
+| [S&P 500](https://fred.stlouisfed.org/series/SP500) | 9.7% | Nov 2026 | -10.65pp | -4.01pp | -0.31 |
 | [Trade-weighted dollar](https://fred.stlouisfed.org/series/DTWEXBGS) | 0.8% | Nov 2026 | +2.18pp | +4.63pp | +0.00 |
 
 ## Method
