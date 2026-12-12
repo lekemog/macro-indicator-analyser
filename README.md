@@ -1,16 +1,21 @@
-# Macroeconomic Indicator Analyser
+# US Macroeconomic Dashboard
 
-**Automated economic monitoring, regime classification and recession risk analysis.**
+Python dashboard that turns 21 FRED indicators into a weekly view of US growth, inflation, rates, labour and credit. It combines a growth composite with core inflation to classify the economic regime and tracks five recession warning signals.
 
-Developed collaboratively by [Leke Mogaji](https://github.com/lekemog), [Alpha Matuluko](https://github.com/matulukoalpha) and Ambrose.
+**Explore the project** · [Latest generated macro report](reports/latest.md) · [Dashboard screenshot](docs/screenshot.png) · [Regime and recession models](macro/analytics.py) · [Weekly report workflow](.github/workflows/weekly-report.yml)
 
-We wanted to make it easier to follow the macroeconomic environment without having to check dozens of releases and charts individually. The aim is to bring economic data together, understand how conditions are changing and identify indicators that may be worth investigating further.
+Built by [Leke Mogaji](https://github.com/lekemog), [Alpha Matuluko](https://github.com/matulukoalpha) and Ambrose.
 
-The platform collects 21 US economic and financial indicators from FRED, classifies the growth and inflation regime, monitors recession warning signals and generates a weekly report.
+## Run the dashboard
 
-![Macroeconomic dashboard](docs/screenshot.png)
+```bash
+git clone https://github.com/lekemog/macro-indicator-analyser.git
+cd macro-indicator-analyser
+python -m pip install -r requirements.txt
+python -m uvicorn macro.api:app --reload
+```
 
-**Latest generated report:** [Weekly macroeconomic report](reports/latest.md)
+Open [localhost:8000](http://localhost:8000). The dashboard fetches FRED data over the internet and requires no API key. The [generated report](reports/latest.md) is available directly on GitHub.
 
 ## Indicator coverage
 
@@ -49,18 +54,7 @@ We track five signals rather than relying on any one measure.
 | Credit stress | High-yield spread exceeds 6 percentage points or widens by 1.5 points in six months. |
 | Jobless claims | Four-week average is at least 20% above its 52-week low. |
 
-The probit calculation uses an approximation to the New York Fed methodology; it is not an official New York Fed probability forecast.
-
-## Getting started
-
-```bash
-git clone https://github.com/lekemog/macro-indicator-analyser.git
-cd macro-indicator-analyser
-pip install -r requirements.txt
-uvicorn macro.api:app --reload
-```
-
-Open [localhost:8000](http://localhost:8000). FRED data can be downloaded without an API key.
+The probit calculation approximates the published methodology.
 
 ### Command line
 
@@ -102,8 +96,8 @@ tests/           Offline tests using synthetic data
 
 ## Limitations and next steps
 
-The current model focuses on the United States. The thresholds are heuristics, and economic series can be revised after publication. A historical regime chart based on revised data should not be treated as a real-time backtest.
+The current model focuses on the United States. The thresholds are heuristics, and economic series can be revised after publication. The historical regime chart uses revised data, which can differ from the figures available at the time.
 
 We would like to extend coverage to the UK and euro area, incorporate economic release surprises and investigate how rates, FX and equity markets behave across regimes using point-in-time data.
 
-Data source: [FRED — Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/). This project is for research and education, not investment advice.
+Data comes from [FRED, Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/).
